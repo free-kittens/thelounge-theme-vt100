@@ -1,0 +1,20 @@
+{
+	"name": "thelounge-themes-vt100",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"description": "Plain 1990s VT100 terminal themes for The Lounge, in green and amber",
+	"license": "MIT",
+	"homepage": "https://github.com/free-kittens/thelounge-theme-vt100#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/free-kittens/thelounge-theme-vt100.git"
+	},
+	"bugs": {
+		"url": "https://github.com/free-kittens/thelounge-theme-vt100/issues"
+	},
+	"scripts": {
+		"build": "node scripts/build.mjs",
+		"test": "node scripts/build.mjs --check"
+	}
+}

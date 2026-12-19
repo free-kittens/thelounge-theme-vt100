@@ -1,0 +1,959 @@
+/*
+ * Shared by every colour. A VT100 has one phosphor, so the only ways to make
+ * something stand out are dim, bright, underline and reverse video.
+ */
+:root {
+	--vt-font-size: 20px;
+	--vt-font: VT323, "DEC Terminal Modern", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+	--vt-dim: color-mix(in srgb, var(--vt-phosphor) 62%, var(--vt-screen));
+	--vt-faint: color-mix(in srgb, var(--vt-phosphor) 30%, var(--vt-screen));
+	--vt-bright: color-mix(in srgb, var(--vt-phosphor) 55%, #fff);
+
+	/* Set to none for a perfectly sharp picture. */
+	--vt-glow: 0 0 0.4em color-mix(in srgb, var(--vt-phosphor) 45%, transparent);
+
+	/* Strength of the scan lines: 0 is off, 0.25 is clearly visible. */
+	--vt-scanlines: 0;
+
+	/* The Lounge's own variables */
+	--body-color: var(--vt-phosphor);
+	--body-color-muted: var(--vt-dim);
+	--body-bg-color: var(--vt-screen);
+	--window-bg-color: var(--vt-screen);
+	--window-heading-color: var(--vt-bright);
+	--button-color: var(--vt-phosphor);
+	--button-text-color-hover: var(--vt-screen);
+	--overlay-bg-color: rgb(0 0 0 / 75%);
+	--link-color: var(--vt-phosphor);
+	--date-marker-color: var(--vt-dim);
+	--unread-marker-color: var(--vt-bright);
+	--highlight-bg-color: var(--vt-phosphor);
+	--highlight-border-color: var(--vt-phosphor);
+	--upload-progressbar-color: var(--vt-bright);
+}
+
+/* Nothing on a character grid is round, soft or animated. */
+*:not(#upload-progressbar),
+*::before,
+*::after {
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	transition: none !important;
+}
+
+html {
+	color-scheme: dark;
+	scrollbar-color: var(--vt-dim) transparent;
+}
+
+body {
+	font-family: var(--vt-font);
+	font-size: var(--vt-font-size);
+	text-shadow: var(--vt-glow);
+}
+
+body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 2000;
+	pointer-events: none;
+	background: repeating-linear-gradient(transparent 0 2px, #000 2px 3px);
+	opacity: var(--vt-scanlines);
+}
+
+::selection {
+	background: var(--vt-phosphor);
+	color: var(--vt-screen);
+	text-shadow: none;
+}
+
+::placeholder,
+form.message-search input::placeholder,
+.jump-to-input .input::placeholder {
+	color: var(--vt-dim);
+}
+
+::-webkit-scrollbar-thumb:vertical,
+::-webkit-scrollbar-thumb:vertical:active {
+	background: var(--vt-dim);
+}
+
+a,
+a:hover,
+a:focus {
+	text-decoration: underline;
+}
+
+:focus-visible {
+	outline: 1px dashed var(--vt-bright) !important;
+	outline-offset: -1px;
+}
+
+/* The cursor shows where you type. */
+#form #input:focus-visible {
+	outline: none !important;
+}
+
+/* ------------------------------------------------------------------ Type -- */
+
+#chat .msg[data-type="monospace_block"] .text,
+.irc-monospace,
+code,
+kbd,
+pre,
+.tooltipped::after,
+textarea#user-specified-css-input {
+	font-family: var(--vt-font);
+}
+
+#form,
+#loading,
+#context-menu,
+#footer,
+#settings .error,
+#sidebar .empty,
+#help .help-item,
+#form #input,
+#form #nick,
+#user-visible-error,
+.mentions-popup,
+.textcomplete-menu,
+.messages .msg,
+.userlist,
+.channel-list-item,
+.channel-list-item[data-type="lobby"],
+.header .title,
+.header .topic,
+.header .topic-input,
+.input,
+.btn,
+.session-list .session-item,
+.settings-menu li,
+.window label,
+.window li,
+.window p,
+.irc-monospace,
+code,
+kbd,
+pre,
+.tooltipped::after {
+	font-size: var(--vt-font-size);
+}
+
+#form,
+.messages .msg,
+.userlist {
+	line-height: 1.2;
+}
+
+.window h1,
+.window h2,
+.window h3,
+.window#changelog h3,
+.mentions-popup > .mentions-popup-title,
+#confirm-dialog .confirm-text-title {
+	font-size: calc(var(--vt-font-size) * 1.2);
+	text-transform: uppercase;
+}
+
+.window h1 {
+	font-size: calc(var(--vt-font-size) * 2);
+}
+
+.window h2,
+.window#changelog h3 {
+	border-bottom: 1px solid var(--vt-dim);
+}
+
+.window h2 small {
+	font-size: var(--vt-font-size);
+	text-transform: none;
+}
+
+/* VT323 has a single weight. Bright replaces the smeared fake bold. */
+b,
+strong,
+.irc-bold,
+.channel-name,
+#chat .toggle-content .head,
+#help .help-item .subject.gesture {
+	color: var(--vt-bright);
+	font-weight: 400;
+}
+
+.channel-list-item[data-type="lobby"],
+#chat .unread-marker,
+#chat .date-marker,
+#user-visible-error,
+.btn {
+	font-weight: 400;
+}
+
+.irc-monospace,
+code,
+pre,
+kbd,
+#chat .msg[data-type="monospace_block"] .text {
+	background: none;
+	color: inherit;
+}
+
+pre,
+kbd {
+	border: 1px solid var(--vt-dim);
+	text-shadow: none;
+}
+
+/* --------------------------------------------------------- Reverse video -- */
+
+#footer button:hover,
+#footer button.active,
+#user-visible-error,
+#chat .userlist .user.active,
+#chat .msg .msg-actions button:hover,
+.btn:disabled,
+.btn:focus,
+.btn:hover,
+.channel-list-item:hover,
+.channel-list-item.active,
+.channel-list-item .badge.highlight,
+.channel-list-item[data-type="lobby"]:hover,
+.channel-list-item[data-type="lobby"].active,
+.channel-list-item.not-secure:hover,
+.channel-list-item.not-secure.active,
+.channel-list-item.not-connected:hover,
+.channel-list-item.not-connected.active,
+.channel-list-item.parted-channel:hover,
+.channel-list-item.parted-channel.active,
+.context-menu-item:hover,
+.context-menu-item.active,
+.settings-menu button.active,
+.textcomplete-item:focus,
+.textcomplete-item:hover,
+.textcomplete-menu .active,
+.scroll-down:hover .scroll-down-arrow,
+.tooltipped::after {
+	background: var(--vt-phosphor);
+	color: var(--vt-screen);
+	text-shadow: none;
+}
+
+.channel-list-item:hover *,
+.channel-list-item.active *,
+.channel-list-item:hover *::before,
+.channel-list-item.active *::before,
+.textcomplete-item:hover *,
+.textcomplete-menu .active * {
+	color: inherit;
+}
+
+.tooltipped::before {
+	display: none !important;
+}
+
+/* -------------------------------------------------- Icons as characters -- */
+
+#chat .count::before,
+#chat .msg[data-type] .from::before,
+#chat .msg-shown-in-active span::before,
+#chat .msg-statusmsg span::before,
+#chat .scroll-down-arrow::after,
+#chat .toggle-button::after,
+#chat .toggle-content .more-caret::before,
+#chat .topic-container .save-topic span::before,
+#chat button.close::before,
+#chat button.mentions::before,
+#chat button.menu::before,
+#chat button.search::before,
+#connect .extra-help,
+#connect .extra-help::before,
+#footer .icon,
+#footer .icon::before,
+#form #submit::before,
+#form #upload::before,
+#help .documentation-link::before,
+#help .report-issue-link::before,
+#help .website-link::before,
+#image-viewer .close-btn::before,
+#image-viewer .next-image-btn::before,
+#image-viewer .open-btn::before,
+#image-viewer .previous-image-btn::before,
+#settings #play::before,
+#settings .extra-help,
+#settings .extra-help::before,
+#settings .settings-menu .icon::before,
+#sidebar .collapse-network-icon::before,
+#version-checker::before,
+#viewport .lt::before,
+#viewport .rt::before,
+.channel-list-item .not-connected-icon::before,
+.channel-list-item .not-secure-icon::before,
+.channel-list-item .parted-channel-icon::before,
+.channel-list-item::before,
+.context-menu-item::before,
+.jump-to-input::before,
+.password-container .reveal-password span,
+.password-container .reveal-password span::before {
+	font-family: var(--vt-font);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+}
+
+#viewport .lt::before { content: "="; }
+#viewport .rt::before { content: "%"; }
+#chat button.menu::before { content: ":"; }
+#chat button.mentions::before { content: "@"; }
+#chat button.search::before { content: "/"; }
+#chat button.close::before { content: "x"; }
+#chat .count::before { content: "/"; }
+#chat .scroll-down-arrow::after { content: "v"; }
+#chat .topic-container .save-topic span::before { content: "OK"; }
+#chat .toggle-button::after { content: "[+]"; }
+#chat .toggle-button.opened::after,
+#chat .msg:not(.closed)[data-type="condensed"] .toggle-button::after { content: "[-]"; }
+#chat .toggle-content .more-caret::before { content: ">"; }
+#footer .connect::before { content: "+"; }
+#footer .settings::before { content: "*"; }
+#footer .help::before { content: "?"; }
+#footer .help.notified::after { content: "!"; }
+#form #submit::before { content: "->"; }
+#form #upload::before { content: "+"; }
+#help .documentation-link::before,
+#help .report-issue-link::before,
+#help .website-link::before { content: "*"; }
+#image-viewer .close-btn::before { content: "x"; }
+#image-viewer .next-image-btn::before { content: ">"; }
+#image-viewer .open-btn::before { content: "^"; }
+#image-viewer .previous-image-btn::before { content: "<"; }
+#connect .extra-help::before,
+#settings .extra-help::before { content: "[?]"; }
+#settings #play::before { content: ">"; }
+#settings .settings-menu .icon::before { content: "-"; }
+#settings .settings-menu .icon.active::before { content: ">"; }
+#sidebar .network .collapse-network-icon::before { content: "-"; }
+#sidebar .network.collapsed .collapse-network-icon::before { content: "+"; }
+#version-checker[class]::before { content: "***"; }
+.channel-list-item .not-connected-icon::before,
+.channel-list-item .not-secure-icon::before,
+.channel-list-item .parted-channel-icon::before { content: "!"; }
+.context-menu-item::before { content: "-"; }
+.jump-to-input::before { content: "/"; }
+.password-container .reveal-password span::before { content: "o"; }
+.password-container .reveal-password-visible span::before { content: "*"; }
+
+#chat .toggle-button,
+#chat .toggle-button.opened,
+#chat .msg:not(.closed)[data-type="condensed"] .toggle-button,
+#sidebar .network.collapsed .collapse-network-icon {
+	transform: none;
+}
+
+#chat .toggle-button {
+	width: 3ch;
+}
+
+#viewport .lt,
+#viewport .rt,
+#chat button.close,
+#chat button.mentions,
+#chat button.menu,
+#chat button.search,
+#form #submit,
+#form #upload,
+.topic-container .save-topic span,
+.password-container .reveal-password span {
+	color: var(--vt-phosphor);
+	font-size: calc(var(--vt-font-size) * 1.2);
+}
+
+/* --------------------------------------------------------------- Sidebar -- */
+
+/* The logo is a picture, so the name is written out instead. */
+.logo,
+.logo-inverted,
+#sidebar .logo-inverted {
+	display: none !important;
+}
+
+#sidebar .logo-container::before,
+#loading-status-container::before,
+#sign-in .container::before {
+	content: "THE LOUNGE";
+	color: var(--vt-bright);
+	font-size: calc(var(--vt-font-size) * 1.2);
+	line-height: 45px;
+}
+
+#loading-status-container::before,
+#sign-in .container::before {
+	font-size: calc(var(--vt-font-size) * 2.4);
+	line-height: 2;
+}
+
+#sidebar {
+	border-right: 1px solid var(--vt-dim);
+	color: var(--vt-phosphor);
+}
+
+.channel-list-item {
+	padding-top: 4px;
+	padding-bottom: 4px;
+}
+
+/* Channel names already start with #. */
+.channel-list-item::before,
+.channel-list-item[data-type="channel"]::before,
+.channel-list-item[data-type="query"]::before,
+.channel-list-item[data-type="special"]::before {
+	content: "";
+	width: 1ch;
+	line-height: inherit;
+}
+
+.channel-list-item[data-type="query"]::before {
+	content: "@";
+}
+
+.channel-list-item.has-draft:not(.active):not([data-type="lobby"])::before {
+	content: "*";
+}
+
+.channel-list-item[data-type="lobby"] {
+	color: var(--vt-bright);
+	text-transform: uppercase;
+}
+
+.channel-list-item.not-secure,
+.channel-list-item.not-connected,
+.channel-list-item.parted-channel {
+	color: var(--vt-dim);
+}
+
+.channel-list-item .badge {
+	align-self: center;
+	background: none;
+	color: inherit;
+	font-size: inherit;
+	padding: 0 4px;
+}
+
+.channel-list-item .add-channel::before,
+.channel-list-item .close::before,
+#sidebar .network .collapse-network-icon::before {
+	color: inherit !important;
+}
+
+.channel-list-item.active .close,
+.channel-list-item[data-type="lobby"] .add-channel,
+#sidebar .network .collapse-network {
+	opacity: 1;
+}
+
+.jump-to-input .input {
+	background: none;
+	border: 1px solid var(--vt-dim);
+	color: var(--vt-phosphor);
+}
+
+.jump-to-input::before {
+	color: var(--vt-dim);
+}
+
+#footer {
+	border-top: 1px solid var(--vt-dim);
+}
+
+#footer button {
+	color: var(--vt-phosphor);
+	font-size: calc(var(--vt-font-size) * 1.2);
+}
+
+#viewport .lt::after {
+	background-color: var(--vt-bright);
+	border-color: var(--vt-screen);
+	top: 4px;
+	right: 2px;
+}
+
+.ui-sortable-dragging-touch-cue:not(.ui-sortable-dragging)::after,
+.ui-sortable-ghost::after {
+	border-color: var(--vt-phosphor);
+}
+
+/* ------------------------------------------------------------------ Chat -- */
+
+#chat .header,
+#chat .userlist,
+#form {
+	border-color: var(--vt-dim);
+}
+
+#chat .content {
+	border-color: var(--vt-faint);
+}
+
+#chat .content,
+#chat .from,
+#chat .time {
+	padding-top: 1px;
+	padding-bottom: 1px;
+}
+
+/* Widths in characters, so they follow --vt-font-size. */
+#chat .time {
+	width: 7ch;
+}
+
+#chat.time-12h .time,
+#chat.time-seconds .time {
+	width: 10ch;
+}
+
+#chat.time-seconds.time-12h .time {
+	width: 13ch;
+}
+
+#chat .from {
+	width: 19ch;
+}
+
+#chat .msg[data-type="message"] .from .user::before {
+	content: "<";
+}
+
+#chat .msg[data-type="message"] .from .user::after {
+	content: ">";
+}
+
+#chat .msg[data-type="notice"] .from .user::before,
+#chat .msg[data-type="notice"] .from .user::after,
+#chat .msg[data-type="wallops"] .from .user::after {
+	content: "-";
+}
+
+#chat .msg[data-type="wallops"] .from .user::before {
+	content: "-!";
+}
+
+/* Join, part and friends, the way irssi and WeeChat write them */
+#chat .msg[data-type] .from::before {
+	color: inherit;
+	display: inline;
+	padding: 0;
+	transform: none;
+}
+
+#chat .msg[data-type="away"] .from::before,
+#chat .msg[data-type="back"] .from::before,
+#chat .msg[data-type="chghost"] .from::before,
+#chat .msg[data-type="ctcp"] .from::before,
+#chat .msg[data-type="ctcp_request"] .from::before,
+#chat .msg[data-type="login"] .from::before,
+#chat .msg[data-type="logout"] .from::before,
+#chat .msg[data-type="mode"] .from::before,
+#chat .msg[data-type="mode_channel"] .from::before,
+#chat .msg[data-type="mode_user"] .from::before,
+#chat .msg[data-type="nick"] .from::before,
+#chat .msg[data-type="plugin"] .from::before,
+#chat .msg[data-type="topic"] .from::before,
+#chat .msg[data-type="whois"] .from::before,
+#chat .msg[data-command="help"] .from::before,
+#chat .msg[data-command="info"] .from::before,
+#chat .msg[data-command="motd"] .from::before { content: "---"; }
+#chat .msg[data-type="invite"] .from::before,
+#chat .msg[data-type="join"] .from::before { content: "-->"; }
+#chat .msg[data-type="part"] .from::before,
+#chat .msg[data-type="quit"] .from::before { content: "<--"; }
+#chat .msg[data-type="kick"] .from::before { content: "<-!"; }
+#chat .msg[data-type="raw"] .from::before { content: "<<"; }
+#chat .msg.self[data-type="raw"] .from::before { content: ">>"; }
+#chat .msg[data-type="action"] .from::before { content: "*"; }
+
+#chat .self .content {
+	color: inherit;
+}
+
+#chat .msg[data-type="action"] .content,
+#chat .msg[data-type="action"] .from,
+#chat .msg[data-type="action"] .user,
+#chat .msg[data-type="notice"] .content,
+#chat .msg[data-type="notice"] .user,
+#chat .msg[data-type="wallops"] .content,
+#chat .msg[data-type="wallops"] .user {
+	color: var(--vt-phosphor);
+}
+
+#chat .msg[data-type="notice"] .time,
+#chat .msg[data-type="wallops"] .time {
+	color: var(--vt-dim);
+}
+
+#chat .msg[data-type="error"],
+#chat .msg[data-type="error"] .from,
+#chat .msg.channel_list_truncated .text {
+	color: var(--vt-bright);
+}
+
+#chat .msg[data-type="error"] .from::before {
+	content: "***";
+}
+
+#chat .msg.channel_list_loading .text {
+	color: var(--vt-dim);
+	font-style: normal;
+}
+
+#chat .msg-statusmsg {
+	background: none;
+	border: 1px solid;
+	color: inherit;
+}
+
+#chat .msg-shown-in-active span::before,
+#chat .msg-statusmsg span::before {
+	content: "!";
+	font-size: inherit;
+}
+
+/* Nicknames: three intensities instead of 32 colours */
+.user,
+.user[class*="color-"] {
+	color: var(--vt-phosphor);
+}
+
+.user:is(.color-1, .color-4, .color-7, .color-10, .color-13, .color-16, .color-19, .color-22, .color-25, .color-28, .color-31) {
+	color: var(--vt-bright);
+}
+
+.user:is(.color-2, .color-5, .color-8, .color-11, .color-14, .color-17, .color-20, .color-23, .color-26, .color-29, .color-32) {
+	color: color-mix(in srgb, var(--vt-phosphor) 78%, var(--vt-screen));
+}
+
+/* A mention turns the whole line to reverse video. */
+#chat .chat-view[data-type="channel"] .msg.highlight {
+	border-left: 0;
+	text-shadow: none;
+}
+
+#chat .chat-view[data-type="channel"] .msg.highlight .time {
+	color: var(--vt-screen);
+	padding-left: 10px;
+}
+
+#chat .chat-view[data-type="channel"] .msg.highlight,
+#chat .chat-view[data-type="channel"] .msg.highlight * {
+	color: var(--vt-screen);
+}
+
+#chat .chat-view[data-type="channel"] .msg.highlight .toggle-content {
+	border-color: var(--vt-screen);
+}
+
+#chat .chat-view[data-type="channel"] .msg.highlight ::selection {
+	background: var(--vt-screen);
+	color: var(--vt-phosphor);
+}
+
+#chat .unread-marker,
+#chat .date-marker {
+	font-size: var(--vt-font-size);
+}
+
+#chat .unread-marker::before,
+#chat .date-marker::before {
+	border-top-style: dashed;
+}
+
+#chat .unread-marker-text::before {
+	text-transform: uppercase;
+}
+
+#chat .show-more .btn {
+	text-align: center;
+}
+
+.scroll-down-arrow {
+	font-size: var(--vt-font-size);
+}
+
+/* User list */
+#chat .userlist .count {
+	background: none;
+	border-bottom: 1px solid var(--vt-dim);
+}
+
+#chat .count::before {
+	color: var(--vt-dim);
+}
+
+#chat .names .user {
+	line-height: 1.2;
+}
+
+#chat .user-mode::before {
+	font-size: inherit;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+/* Previews and pictures */
+#chat .toggle-content {
+	background: none;
+	border: 1px solid var(--vt-dim);
+}
+
+#chat .toggle-text .body,
+#chat .toggle-type-error {
+	color: var(--vt-dim);
+}
+
+.emoji,
+#chat .toggle-content img,
+#chat .toggle-content video {
+	filter: var(--vt-image-filter);
+}
+
+.emoji {
+	font-size: 1em;
+	text-shadow: none;
+}
+
+/* Lists of channels, bans, invites and ignores */
+#chat table td,
+#chat table th {
+	border-bottom-color: var(--vt-faint) !important;
+}
+
+#chat table th {
+	color: var(--vt-bright);
+	font-weight: 400;
+	text-transform: uppercase;
+}
+
+/* ----------------------------------------------------------------- Input -- */
+
+#form {
+	background: var(--vt-screen);
+}
+
+#form #nick {
+	background: none;
+	color: var(--vt-dim);
+}
+
+#form #input {
+	caret-color: var(--vt-phosphor);
+	caret-shape: block;
+	height: 24px;
+	line-height: 24px;
+	max-height: 120px;
+	min-height: 24px;
+}
+
+#form::before {
+	align-self: center;
+	content: ">";
+	margin-left: 6px;
+}
+
+.header .topic-input,
+.input {
+	background: var(--vt-screen);
+	border-color: var(--vt-dim);
+	color: var(--vt-phosphor);
+	caret-color: var(--vt-phosphor);
+	caret-shape: block;
+}
+
+.input:disabled {
+	background: none;
+	color: var(--vt-dim);
+}
+
+.input:not(:disabled):focus,
+.input:not(:disabled):hover {
+	border-color: var(--vt-bright);
+}
+
+form.message-search input {
+	background: var(--vt-screen);
+	border: 1px solid var(--vt-dim);
+	padding: 0 10px;
+}
+
+#chat form.message-search button {
+	color: var(--vt-phosphor);
+}
+
+.btn {
+	border-width: 1px;
+	letter-spacing: 0;
+	padding: 5px 12px;
+	word-spacing: 0;
+}
+
+.btn::before {
+	content: "[ ";
+}
+
+.btn::after {
+	content: " ]";
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+	appearance: none;
+	background: none;
+	flex-shrink: 0;
+	font: inherit;
+	line-height: 1;
+	white-space: pre;
+}
+
+input[type="checkbox"]::before { content: "[ ]"; }
+input[type="checkbox"]:checked::before { content: "[x]"; }
+input[type="radio"]::before { content: "( )"; }
+input[type="radio"]:checked::before { content: "(*)"; }
+
+/* ------------------------------------------------------ Menus and panels -- */
+
+#context-menu,
+.mentions-popup,
+.textcomplete-menu,
+#confirm-dialog {
+	background: var(--vt-screen);
+	border: 1px solid var(--vt-phosphor);
+	color: var(--vt-phosphor);
+}
+
+.context-menu-item,
+.textcomplete-item,
+.textcomplete-item a {
+	color: var(--vt-phosphor);
+	text-decoration: none;
+}
+
+.context-menu-item,
+.textcomplete-item {
+	margin-top: 0;
+	margin-bottom: 0;
+	padding: 2px 8px;
+}
+
+.context-menu-divider {
+	background: var(--vt-dim);
+}
+
+.mentions-popup .msg .content {
+	background: none;
+	border: 1px solid var(--vt-dim);
+}
+
+#confirm-dialog .confirm-buttons {
+	background: none;
+	border-top: 1px solid var(--vt-dim);
+}
+
+#confirm-dialog .confirm-buttons .btn-cancel {
+	border-color: var(--vt-dim);
+}
+
+#settings .settings-sync-panel,
+#connect .connect-sasl-external,
+#version-checker[class] {
+	background: none;
+	border: 1px solid var(--vt-dim);
+	color: var(--vt-phosphor);
+}
+
+#settings .settings-sync-panel .btn {
+	border-color: var(--vt-phosphor);
+	color: var(--vt-phosphor);
+}
+
+#settings .settings-sync-panel .btn:focus,
+#settings .settings-sync-panel .btn:hover {
+	background: var(--vt-phosphor);
+	color: var(--vt-screen);
+}
+
+#settings .error,
+#settings #change-password .error,
+#settings #change-password .success,
+#sign-in .error {
+	color: var(--vt-bright);
+}
+
+#sidebar-overlay {
+	text-shadow: none;
+}
+
+/* ---------------------------------------------------- mIRC colour codes -- */
+
+/* Coloured text is plain text, a coloured background is reverse video. */
+[class*="irc-fg"],
+.content [style*="color"] {
+	color: inherit !important;
+}
+
+[class*="irc-bg"],
+.content [style*="background-color"] {
+	background: var(--vt-phosphor) !important;
+	color: var(--vt-screen) !important;
+	text-shadow: none;
+}
+
+/* Near-black backgrounds already look like the screen. */
+.irc-bg1,
+.irc-bg88,
+.irc-bg89,
+.irc-bg90,
+.irc-bg91 {
+	background: none !important;
+	color: inherit !important;
+	text-shadow: inherit;
+}
+
+/* ---------------------------------------------------------------- Mobile -- */
+
+@media (max-width: 768px) {
+	#context-menu,
+	#form #input,
+	#help .help-item,
+	#loading,
+	#settings .error,
+	#sidebar .empty,
+	.channel-list-item,
+	.header .topic,
+	.messages .msg,
+	.textcomplete-menu,
+	.window label {
+		font-size: var(--vt-font-size);
+	}
+
+	#sidebar {
+		background: var(--vt-screen);
+	}
+}
+
+@media (max-width: 479px) {
+	#chat .msg {
+		padding: 1px 10px;
+	}
+
+	#chat .content,
+	#chat .from,
+	#chat .time {
+		padding: 0;
+		width: auto;
+	}
+
+	#chat .chat-view[data-type="channel"] .msg.highlight {
+		padding-left: 10px;
+	}
+
+	#chat .chat-view[data-type="channel"] .msg.highlight .time {
+		padding-left: 0;
+	}
+}

@@ -1,0 +1,39 @@
+{
+	"name": "thelounge-theme-vt100-green",
+	"version": "1.0.0",
+	"description": "A plain 1990s VT100 terminal in green, as a theme for The Lounge",
+	"main": "package.json",
+	"files": [
+		"theme.css",
+		"*.woff2",
+		"OFL.txt"
+	],
+	"thelounge": {
+		"name": "VT100 Green",
+		"type": "theme",
+		"css": "theme.css",
+		"themeColor": "#040804",
+		"files": [
+			"vt323-latin.woff2",
+			"vt323-latin-ext.woff2"
+		],
+		"supports": ">=4.5.0"
+	},
+	"keywords": [
+		"thelounge",
+		"thelounge-theme",
+		"vt100",
+		"terminal",
+		"retro"
+	],
+	"license": "MIT",
+	"homepage": "https://github.com/free-kittens/thelounge-theme-vt100#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/free-kittens/thelounge-theme-vt100.git",
+		"directory": "packages/thelounge-theme-vt100-green"
+	},
+	"bugs": {
+		"url": "https://github.com/free-kittens/thelounge-theme-vt100/issues"
+	}
+}

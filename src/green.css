@@ -1,0 +1,6 @@
+/* P1 phosphor: the classic green tube. */
+:root {
+	--vt-phosphor: #3f3;
+	--vt-screen: #040804;
+	--vt-image-filter: grayscale(1) sepia(1) hue-rotate(65deg) saturate(5);
+}

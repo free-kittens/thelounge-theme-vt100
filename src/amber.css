@@ -1,0 +1,6 @@
+/* P3 phosphor: the orange tube. */
+:root {
+	--vt-phosphor: #ffb000;
+	--vt-screen: #0a0600;
+	--vt-image-filter: grayscale(1) sepia(1) hue-rotate(-5deg) saturate(5);
+}
